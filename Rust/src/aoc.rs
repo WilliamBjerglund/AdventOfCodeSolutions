@@ -3,7 +3,7 @@ macro_rules! advent_of_code {
         $(
             $year:ident => $year_number:literal {
                 $(
-                    $day:ident => $day_number:literal [$run:literal] 
+                    $day:ident => $day_number:literal [$run:literal]
                 ),* $(,)?
             }
         ),* $(,)?
@@ -99,6 +99,9 @@ advent_of_code!(
         day9 => 9 [false],
         day10 => 10 [false],
         day11 => 11 [false],
-        day12 => 12 [true],
+        day12 => 12 [false],
     },
+    y2026 => 2026 {
+        day1 => 1 [true],
+    }
 );
