@@ -102,6 +102,7 @@ advent_of_code!(
         day12 => 12 [false],
     },
     y2026 => 2026 {
-        day1 => 1 [true],
+        day1 => 1 [false],
+        day2 => 2 [true],
     }
 );
