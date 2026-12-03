@@ -44,20 +44,27 @@ macro_rules! advent_of_code {
                         ));
 
                         pub fn run() {
+                            let start = std::time::Instant::now();
                             let part1_answer = part1::main(INPUT);
+                            let part1_duration = start.elapsed();
+
+                            let start = std::time::Instant::now();
                             let part2_answer = part2::main(INPUT);
+                            let part2_duration = start.elapsed();
 
                             println!(
-                                "Year {}, Day {}, Part 1:\n {}",
+                                "Year {}, Day {}, Part 1 ({:.2?}):\n {}",
                                 $year_number,
                                 $day_number,
+                                part1_duration,
                                 part1_answer
                             );
 
                             println!(
-                                "Year {}, Day {}, Part 2:\n {}",
+                                "Year {}, Day {}, Part 2 ({:.2?}):\n {}",
                                 $year_number,
                                 $day_number,
+                                part2_duration,
                                 part2_answer
                             );
                         }
