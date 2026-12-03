@@ -86,23 +86,4 @@ macro_rules! advent_of_code {
     };
 }
 
-advent_of_code!(
-    y2016 => 2016 {
-        day1 => 1,
-        day2 => 2,
-        day3 => 3,
-        day4 => 4,
-        day5 => 5,
-        day6 => 6,
-        day7 => 7,
-        day8 => 8,
-        day9 => 9,
-        day10 => 10,
-        day11 => 11,
-        day12 => 12,
-    },
-    y2026 => 2026 {
-        day1 => 1,
-        day2 => 2,
-    }
-);
+include!(concat!(env!("OUT_DIR"), "/days.rs"));

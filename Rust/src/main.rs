@@ -2,6 +2,9 @@ mod aoc;
 
 use chrono::{Datelike, Local};
 use clap::Parser;
+use std::fs::{self, File};
+use std::io::{self, Write};
+use std::path::Path;
 
 #[derive(Parser)]
 struct Args {
@@ -12,7 +15,34 @@ struct Args {
     all: bool,
 }
 
-fn main() {
+fn setup_day(year: i32, day: u32) -> io::Result<bool> {
+    let day_folder = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("src/y{year}/day{day}"));
+
+    fs::create_dir_all(&day_folder)?;
+
+    let template = "pub fn main(input: &str) -> u64 {\n  0\n}\n";
+    let files = [
+        ("part1.rs", template),
+        ("part2.rs", template),
+        ("input", ""),
+    ];
+    let mut created = false;
+
+    for (name, contents) in files.iter() {
+        match File::create_new(day_folder.join(name)) {
+            Ok(mut file) => {
+                file.write_all(contents.as_bytes())?;
+                created = true;
+            }
+            Err(err) if err.kind() == io::ErrorKind::AlreadyExists => {}
+            Err(err) => return Err(err),
+        }
+    }
+
+    Ok(created)
+}
+
+fn main() -> io::Result<()> {
     let args = Args::parse();
     let today = Local::now().date_naive();
 
@@ -21,8 +51,15 @@ fn main() {
     } else if let Some(year) = args.year {
         aoc::run(Some(year.unwrap_or(today.year())), None);
     } else if today.month() == 12 {
-        aoc::run(Some(today.year()), Some(today.day()));
-    } else {
-        println!("It's Not december, use --year or --all.");
+        let year = today.year();
+        let day = today.day();
+
+        if setup_day(year, day)? {
+            println!("Prepared src/y{year}/day{day}/.");
+        } else {
+            aoc::run(Some(year), Some(day));
+        }
     }
+
+    Ok(())
 }
