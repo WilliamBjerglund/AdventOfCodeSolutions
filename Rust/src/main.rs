@@ -39,6 +39,26 @@ fn setup_day(year: i32, day: u32) -> io::Result<bool> {
         }
     }
 
+    let input_path = day_folder.join("input");
+    if fs::metadata(&input_path)?.len() == 0 {
+        let cookie_path = Path::new(env!("CARGO_MANIFEST_DIR")).join(".cookie");
+        let cookie = fs::read_to_string(cookie_path)?;
+        let url = format!("https://adventofcode.com/{year}/day/{day}/input");
+
+        println!("Downloading input for year {year}, day {day} from {url}");
+
+        let input = ureq::get(&url)
+            .header("Cookie", format!("session={}", cookie.trim()))
+            .call()
+            .map_err(io::Error::other)?
+            .body_mut()
+            .read_to_string()
+            .map_err(io::Error::other)?;
+
+        fs::write(&input_path, input)?;
+        created = true;
+    }
+
     Ok(created)
 }
 
