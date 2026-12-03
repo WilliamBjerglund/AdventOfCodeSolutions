@@ -3,7 +3,7 @@ macro_rules! advent_of_code {
         $(
             $year:ident => $year_number:literal {
                 $(
-                    $day:ident => $day_number:literal [$run:literal]
+                    $day:ident => $day_number:literal
                 ),* $(,)?
             }
         ),* $(,)?
@@ -64,12 +64,11 @@ macro_rules! advent_of_code {
                     }
                 )*
 
-                pub fn run() {
+                pub fn run(day: Option<u32>) {
                     println!("--- Advent of Code {} ---", $year_number);
 
                     $(
-                        // Only execute the day if the toggle is set to true
-                        if $run {
+                        if day.is_none() || day == Some($day_number) {
                             $day::run();
                         }
                     )*
@@ -77,31 +76,32 @@ macro_rules! advent_of_code {
             }
         )*
 
-        pub fn run() {
+        pub fn run(year: Option<i32>, day: Option<u32>) {
             $(
-                $year::run();
+                if year.is_none() || year == Some($year_number) {
+                    $year::run(day);
+                }
             )*
         }
     };
 }
 
-// Turns days on or off
 advent_of_code!(
     y2016 => 2016 {
-        day1 => 1 [false],
-        day2 => 2 [false],
-        day3 => 3 [false],
-        day4 => 4 [false],
-        day5 => 5 [false],
-        day6 => 6 [false],
-        day7 => 7 [false],
-        day8 => 8 [false],
-        day9 => 9 [false],
-        day10 => 10 [false],
-        day11 => 11 [false],
-        day12 => 12 [false],
+        day1 => 1,
+        day2 => 2,
+        day3 => 3,
+        day4 => 4,
+        day5 => 5,
+        day6 => 6,
+        day7 => 7,
+        day8 => 8,
+        day9 => 9,
+        day10 => 10,
+        day11 => 11,
+        day12 => 12,
     },
     y2026 => 2026 {
-        day1 => 1 [true],
+        day1 => 1,
     }
 );
