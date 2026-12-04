@@ -14,6 +14,7 @@ use std::collections::HashSet;
 
 pub fn main(input: &str) -> u32 {
     let mut trees: HashSet<(i32, i32)> = HashSet::new();
+    let height = input.lines().count() as i32;
     let mut count: u32 = 0;
 
     // parse input store coords again of all trees.
@@ -28,13 +29,17 @@ pub fn main(input: &str) -> u32 {
     // now all pairs of trees can be all sides so we check.
     for &(x1, y1) in &trees {
         for &(x2, y2) in &trees {
-            if x1 == x2 && y1 == y2 {
+            if x2 <= x1 || y2 < y1 {
                 continue;
             }
 
             // find vector between the two trees.
             let delta_x = x2 - x1;
             let delta_y = y2 - y1;
+
+            if x1 - delta_y < 0 || y2 + delta_x >= height {
+                continue;
+            }
 
             // rotate 90 degrees to find the other two corners.
             if trees.contains(&(x1 - delta_y, y1 + delta_x))
@@ -45,6 +50,5 @@ pub fn main(input: &str) -> u32 {
         }
     }
 
-    // all squares are counted 4 times so we divide
-    count / 4
+    count
 }
