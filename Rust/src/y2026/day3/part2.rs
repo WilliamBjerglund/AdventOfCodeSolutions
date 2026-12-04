@@ -14,6 +14,7 @@ use std::collections::HashSet;
 
 pub fn main(input: &str) -> u32 {
     let mut trees: HashSet<(i32, i32)> = HashSet::new();
+    let mut coords: Vec<(i32, i32)> = Vec::new();
     let height = input.lines().count() as i32;
     let mut count: u32 = 0;
 
@@ -22,22 +23,27 @@ pub fn main(input: &str) -> u32 {
         for (x, c) in line.bytes().enumerate() {
             if c == b'#' {
                 trees.insert((x as i32, y as i32));
+                coords.push((x as i32, y as i32));
             }
         }
     }
 
-    // now all pairs of trees can be all sides so we check.
-    for &(x1, y1) in &trees {
-        for &(x2, y2) in &trees {
-            if x2 <= x1 || y2 < y1 {
+    // check pairs of trees.
+    for (i, &(x1, y1)) in coords.iter().enumerate() {
+        for &(x2, y2) in &coords[i + 1..] {
+            let delta_y = y2 - y1;
+
+            if delta_y > x1 {
+                break;
+            }
+
+            if x2 <= x1 {
                 continue;
             }
 
-            // find vector between the two trees.
             let delta_x = x2 - x1;
-            let delta_y = y2 - y1;
 
-            if x1 - delta_y < 0 || y2 + delta_x >= height {
+            if y2 + delta_x >= height {
                 continue;
             }
 
